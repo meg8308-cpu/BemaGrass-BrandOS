@@ -90,24 +90,13 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   padding: 22px var(--pad-x);
 }
-.logo { display: flex; flex-direction: column; gap: 3px; }
-.logo__cn {
-  font-family: var(--font-serif);
-  font-size: 24px;
-  font-weight: 600;
-  color: var(--text-primary);
-  letter-spacing: 0.08em;
-}
-.logo__en {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--accent-sage);
-  letter-spacing: 0.35em;
-}
-.nav { display: flex; gap: 44px; }
-.nav__link {
-  font-family: var(--font-sans);
+.logo { display: flex; align-items: center; }
+.logo__img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  margin-top: 2px;
+}  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
   color: var(--text-secondary);

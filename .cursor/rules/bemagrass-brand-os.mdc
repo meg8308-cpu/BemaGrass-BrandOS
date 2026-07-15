@@ -1,0 +1,44 @@
+---
+description: BemaGrass Brand OS — 品牌内容操作系统核心规则
+alwaysApply: true
+---
+
+# BemaGrass Brand OS
+
+**任何任务开始前，先读 `AI_CONTEXT.md`。** 完整 Cursor 规则见 `CURSOR_RULES.md`。
+
+本项目是品牌内容 OS（Markdown 知识库 + Prompt + Workflow），不是普通代码项目。
+
+## 执行顺序
+
+1. 读 `inputs/` brief 或用户指令 → 确认平台与主题
+2. **必读** `knowledge/brand/05_品牌语言规范.md`、`07_品牌禁用词.md`
+3. 按任务读 `knowledge/` 子目录 + 对应 `workflows/`、`prompts/`
+4. 输出写入 `outputs/{platform}/`，不覆盖 unless 用户明确要求
+
+## 内容风格（强制）
+
+- 东方美学、克制、温润、有根
+- 无营销腔、无 AI 套话
+- 文化表述准确，不猎奇、不娱乐化宗教内容
+- 知识库为空时不捏造事实，标注「待品牌确认」
+
+## Workflow 路由
+
+| 意图 | 路径 |
+|------|------|
+| 小红书 | `workflows/01_小红书生成.md` |
+| 抖音 | `workflows/02_抖音脚本.md` |
+| 公众号 | `workflows/03_公众号文章.md` |
+| AI 图片 | `workflows/04_AI图片.md` |
+| 批量 | `workflows/05_批量生成.md` |
+| 标题 | `prompts/title_optimizer.md` |
+| 评论 | `prompts/comment_reply.md` |
+| 改写 | `prompts/rewrite.md` |
+
+## 边界
+
+- `inputs/` 只读；`outputs/` 写；`knowledge/` 写需用户授权
+- 不改 `prompts/`、`workflows/` unless 用户要求
+- 不创建用户未要求的 markdown；不 git commit unless 用户要求
+- 冲突信息以 `knowledge/brand/` 为准
