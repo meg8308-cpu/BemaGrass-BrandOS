@@ -1,0 +1,15 @@
+{
+  "name": "bema-grass-website",
+  "version": "1.0.0",
+  "description": "贝玛草 BEIMACAO - Tibetan herb handmade incense brand website",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"No tests specified\""
+  },
+  "keywords": ["beimacao", "tibetan", "incense", "handmade"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
