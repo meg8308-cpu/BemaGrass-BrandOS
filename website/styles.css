@@ -1,0 +1,745 @@
+/* ============================================================
+   贝玛草 BEIMACAO · 灵草藏药手作香
+   设计系统：藏绿色调 · Bento Japanese + Soft Sage
+   ============================================================ */
+
+:root {
+  --bg-primary: #EDEFE6;
+  --bg-warm: #E0E6D6;
+  --bg-card: #F7F8F2;
+  --bg-deep: #2A4034;
+  --bg-deep2: #1F3027;
+
+  --text-primary: #1A2B20;
+  --text-secondary: #5A6B5C;
+  --text-on-deep: #E8EDDF;
+  --text-on-deep2: #A8B5A0;
+
+  --accent-sage: #4A8A5F;
+  --accent-sage-light: #6FA882;
+  --accent-brown: #9A7B4F;
+  --accent-gold: #C4A35A;
+  --accent-red: #9E2B25;
+
+  --border-subtle: #D2D8C5;
+  --border-mid: #B8C0A8;
+  --border-deep: #3D5042;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
+
+  --radius: 12px;
+  --radius-btn: 4px;
+  --pad-x: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body {
+  font-family: var(--font-sans);
+  background: #C8D0BA;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.page {
+  width: 1440px;
+  max-width: 100%;
+  margin: 0 auto;
+  background: var(--bg-primary);
+  overflow: hidden;
+}
+
+/* ---------- 通用 ---------- */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-brown);
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+.kicker--on-deep { color: var(--accent-sage-light); }
+.arrow { display: inline-block; margin-left: 4px; }
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+}
+.section-sub {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  text-align: center;
+}
+
+/* ============ Header 导航 ============ */
+.header { background: var(--bg-primary); position: sticky; top: 0; z-index: 100; }
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--pad-x);
+}
+.logo { display: flex; flex-direction: column; gap: 3px; }
+.logo__cn {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+.logo__en {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.35em;
+}
+.nav { display: flex; gap: 44px; }
+.nav__link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  transition: color .2s;
+}
+.nav__link--active { color: var(--accent-sage); font-weight: 500; }
+.nav__link:hover { color: var(--accent-sage); }
+.header__right { display: flex; align-items: center; gap: 24px; }
+.header__cta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-sage);
+}
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+}
+.lang-switch__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  padding: 2px 4px;
+  transition: color .2s;
+}
+.lang-switch__btn.is-active { color: var(--accent-sage); }
+.lang-switch__sep { color: var(--border-mid); }
+.header__divider { width: 100%; height: 1px; background: var(--border-subtle); }
+
+/* ============ Hero 首屏 ============ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 30px;
+  padding: 110px var(--pad-x) 120px;
+  background: var(--bg-deep);
+  background-image: linear-gradient(160deg, #2A4034 0%, #1F3027 100%);
+}
+.hero__kicker {
+  font-size: 13px;
+  color: var(--accent-sage-light);
+  letter-spacing: 0.25em;
+}
+.hero__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.15;
+}
+.hero__line {
+  display: block;
+  font-size: 78px;
+  letter-spacing: 0.12em;
+  color: var(--text-on-deep);
+}
+.hero__line--accent { color: var(--accent-sage-light); }
+.hero__sub {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--text-on-deep2);
+  line-height: 1.95;
+  text-align: center;
+  max-width: 680px;
+}
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-sage-light);
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.hero__cta:hover { border-bottom-color: var(--accent-sage-light); }
+
+/* ============ 系列标题 ============ */
+.series-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 80px var(--pad-x) 40px;
+  background: var(--bg-primary);
+}
+
+/* ============ 系列卡 ============ */
+.series-card { padding: 70px var(--pad-x); }
+.series-card--cream { background: var(--bg-primary); }
+.series-card--white { background: var(--bg-card); }
+.series-card__body {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+.series-card__body--reverse { flex-direction: row-reverse; }
+.series-card__media {
+  flex: 0 0 440px;
+  width: 440px;
+  height: 560px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+.series-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.series-card__text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.series-card__num {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.3em;
+}
+.series-card__name {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+.series-card__name-cn {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+.series-card__name-en {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.3em;
+}
+.series-card__pos {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+.series-card__slogan {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+.series-card__slogan--sage { color: var(--accent-sage); }
+.series-card__slogan--brown { color: var(--accent-brown); }
+.series-card__slogan--red { color: var(--accent-red); }
+.series-card__desc {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  max-width: 480px;
+}
+.series-card__bottom {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  margin-top: 8px;
+}
+.series-card__price {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.series-card__cta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  padding-bottom: 3px;
+  border-bottom: 1px solid transparent;
+  transition: border-color .2s;
+}
+.series-card__cta:hover { border-bottom-color: var(--accent-sage); }
+
+/* ============ 古法工艺区 ============ */
+.craft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px var(--pad-x);
+  background: var(--bg-warm);
+}
+.craft__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.craft__head .kicker { color: var(--accent-sage); }
+.craft__steps {
+  display: flex;
+  gap: 32px;
+  width: 100%;
+  margin-top: 56px;
+  align-items: flex-start;
+}
+.craft__step {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.craft__num {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.craft__name {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+.craft__desc {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  max-width: 230px;
+}
+.craft__line {
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: var(--border-mid);
+  margin-top: 48px;
+}
+.craft__footer {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.12em;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ============ 雪域五韵礼盒区 ============ */
+.gift {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 96px var(--pad-x);
+  background: var(--bg-primary);
+}
+.gift__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.gift__head .kicker { color: var(--accent-sage); }
+.gift__title {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 500;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.gift__body {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  width: 100%;
+  margin-top: 56px;
+}
+.gift__media {
+  flex: 0 0 480px;
+  width: 480px;
+  height: 540px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--border-subtle);
+}
+.gift__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.gift__text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.gift__label {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-sage);
+  letter-spacing: 0.4em;
+}
+.gift__compose {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  max-width: 460px;
+}
+.gift__occasion {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+.gift__price {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+.gift__cta { margin-top: 2px; }
+
+/* ============ 心性本寂 ============ */
+.philosophy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 96px var(--pad-x);
+  background: var(--bg-warm);
+}
+.philosophy__kicker { letter-spacing: 0.45em; color: var(--accent-sage); }
+.philosophy__line {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: var(--accent-sage);
+}
+.philosophy__quote {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-align: center;
+  max-width: 800px;
+}
+.philosophy__note {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  text-align: center;
+  max-width: 640px;
+}
+
+/* ============ 品牌故事（折叠展开） ============ */
+.story-section {
+  padding: 96px var(--pad-x);
+  background: var(--bg-deep);
+  background-image: linear-gradient(180deg, #2A4034 0%, #243829 100%);
+  color: var(--text-on-deep);
+}
+.story-section__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 0;
+}
+.story-section__title {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--text-on-deep);
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+.story-section__toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 12px 32px;
+  background: transparent;
+  border: 1px solid var(--border-deep);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--accent-sage-light);
+  letter-spacing: 0.15em;
+}
+.story-section__toggle:hover {
+  border-color: var(--accent-sage-light);
+  background: rgba(111, 168, 130, 0.1);
+}
+.toggle__icon {
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+.story-section__content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.6s ease, opacity 0.4s ease;
+}
+.story-section__content.expanded {
+  opacity: 1;
+}
+
+/* 故事内部样式（深底浅字） */
+.story {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.story__opening {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-on-deep);
+  line-height: 1.7;
+  letter-spacing: 0.05em;
+  text-align: center;
+  max-width: 880px;
+  margin: 0 auto 72px;
+}
+.story__opening em {
+  font-style: normal;
+  color: var(--accent-sage-light);
+}
+.story__chapters {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.story__chapter {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.story__chapter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-deep);
+}
+.story__chapter-num {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent-sage-light);
+  letter-spacing: 0.1em;
+}
+.story__chapter-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text-on-deep);
+  letter-spacing: 0.08em;
+}
+.story__chapter p {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-on-deep2);
+  line-height: 2;
+  letter-spacing: 0.02em;
+}
+.story__closing {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--accent-sage-light);
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin-top: 72px;
+  padding-top: 56px;
+  border-top: 1px solid var(--border-deep);
+}
+
+/* ============ Footer 页脚 ============ */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  padding: 80px var(--pad-x) 36px;
+  background: var(--bg-deep2);
+}
+.footer__main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 320px;
+}
+.footer__logo-cn {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-on-deep);
+  letter-spacing: 0.1em;
+}
+.footer__logo-en {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-sage-light);
+  letter-spacing: 0.4em;
+}
+.footer__tag {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-on-deep2);
+  line-height: 1.8;
+  margin-top: 6px;
+}
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.footer__col-title {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-sage-light);
+  letter-spacing: 0.4em;
+}
+.footer__link {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-on-deep2);
+  line-height: 1.6;
+  transition: color .2s;
+}
+a.footer__link:hover { color: var(--text-on-deep); }
+.footer__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-deep);
+}
+.footer__copy {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: #6B7A66;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* ============ 响应式 ============ */
+@media (max-width: 1480px) {
+  .page { width: 100%; }
+}
+@media (max-width: 960px) {
+  :root { --pad-x: 32px; }
+  .nav { display: none; }
+  .hero__line { font-size: 52px; }
+  .hero__sub { font-size: 15px; }
+  .story__opening { font-size: 18px; }
+  .story__chapter-title { font-size: 22px; }
+  .philosophy__quote { font-size: 24px; }
+  .section-title { font-size: 32px; }
+  .gift__title { font-size: 30px; }
+  .story-section__title { font-size: 28px; }
+  .series-card__body,
+  .series-card__body--reverse { flex-direction: column; gap: 40px; }
+  .series-card__media { flex-basis: auto; width: 100%; height: 0; padding-bottom: 75%; }
+  .series-card__name-cn { font-size: 38px; }
+  .craft__steps { flex-direction: column; gap: 36px; }
+  .craft__step { max-width: 100%; }
+  .craft__desc { max-width: 100%; }
+  .gift__body { flex-direction: column; gap: 40px; }
+  .gift__media { flex-basis: auto; width: 100%; height: 0; padding-bottom: 75%; }
+  .footer__main { flex-direction: column; gap: 40px; }
+  .story__chapters { gap: 48px; }
+}
